@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Ficha de musculação A–D com progressão de microciclos, exercícios e orientações gerais de execução.">
+  <link rel="icon" type="image/svg+xml" href="/marca.svg">
+  <title>Ficha de treinos A–D</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f1e8;
+      --sheet: #fffdf8;
+      --ink: #252923;
+      --muted: #6d7167;
+      --rule: #dedbcf;
+      --green: #365647;
+      --green-light: #e5ebe2;
+      --rust: #a4573e;
+      --soft-rust: #f2e6de;
+      --shadow: 0 4px 18px rgba(38, 42, 34, .045);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .page { width: min(100% - 36px, 960px); margin: 0 auto; padding: 34px 0 60px; }
+    .masthead { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+    .mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--green); color: #fffdf8; border-radius: 50%; font-weight: 800; font-size: .92rem; }
+    .brand { font-size: .87rem; font-weight: 750; letter-spacing: .025em; }
+    .topline { margin-left: auto; color: var(--muted); font-size: .78rem; }
+    .hero { padding: 38px 0 12px; max-width: 680px; }
+    .kicker { color: var(--rust); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 7px 0 9px; font: 500 clamp(2.2rem, 6vw, 3.65rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .hero p { max-width: 560px; margin: 0; color: var(--muted); }
+    .jump-nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 0 26px; }
+    .jump-nav a { min-width: 96px; padding: 9px 12px; border: 1px solid var(--rule); background: rgba(255,253,248,.58); text-decoration: none; font-size: .84rem; font-weight: 700; transition: background .15s, border-color .15s; }
+    .jump-nav a:hover, .jump-nav a:focus-visible { background: var(--green-light); border-color: var(--green); outline: none; }
+    .panel { background: var(--sheet); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+    .cycle { padding: 22px 24px 18px; }
+    .section-kicker { color: var(--rust); font-size: .69rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 3px 0 0; font: 500 1.55rem/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.02em; }
+    .table-scroll { overflow-x: auto; margin-top: 15px; }
+    table { width: 100%; min-width: 610px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: .74rem; font-weight: 700; }
+    td:first-child { color: var(--green); font-weight: 800; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .cycle-note { margin: 12px 0 0; color: var(--muted); font-size: .84rem; }
+    .workouts { display: grid; gap: 18px; margin-top: 34px; }
+    .workout { padding: 22px 24px 8px; scroll-margin-top: 18px; }
+    .workout-head { display: flex; align-items: center; gap: 14px; padding-bottom: 15px; border-bottom: 1px solid var(--rule); }
+    .letter { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green-light); color: var(--green); font: 600 1.35rem Georgia, "Times New Roman", serif; }
+    .workout-head h2 { margin: 0; }
+    .workout-head p { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+    .count { margin-left: auto; color: var(--muted); font-size: .76rem; white-space: nowrap; }
+    .exercise-list { margin: 0; padding: 0; list-style: none; counter-reset: exercise; }
+    .exercise { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 15px; padding: 17px 0; border-bottom: 1px solid var(--rule); counter-increment: exercise; }
+    .exercise:last-child { border-bottom: 0; }
+    .illustration { position: relative; width: 104px; height: 104px; overflow: hidden; background: #edf0e8; border: 1px solid #e0e5dc; }
+    .illustration img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .exercise-no { position: absolute; right: 4px; bottom: 3px; padding: 1px 4px; color: #fff; background: rgba(37,41,35,.72); font-size: .59rem; font-weight: 750; }
+    .exercise h3 { margin: 0; font-size: 1rem; line-height: 1.3; font-weight: 750; }
+    .muscles { margin: 4px 0 7px; color: var(--muted); font-size: .79rem; }
+    .sets { display: inline-block; margin: 0 0 5px; padding: 2px 7px; background: var(--soft-rust); color: #7e4734; font-size: .7rem; font-weight: 750; }
+    .steps { margin: 2px 0 0; padding-left: 1.25rem; color: #4e534b; font-size: .86rem; }
+    .steps li { padding: 2px 0; }
+    .steps li::marker { color: var(--rust); font-weight: 800; }
+    .safety { margin-top: 22px; padding: 15px 18px; border-left: 3px solid var(--rust); background: rgba(255,253,248,.55); color: #555a51; font-size: .86rem; }
+    .safety strong { color: var(--ink); }
+    .credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding-top: 18px; color: var(--muted); font-size: .72rem; }
+    @media (max-width: 600px) {
+      .page { width: min(100% - 24px, 960px); padding-top: 20px; }
+      .topline { max-width: 112px; text-align: right; }
+      .hero { padding-top: 29px; }
+      .jump-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-bottom: 18px; }
+      .jump-nav a { min-width: 0; padding: 8px 5px; text-align: center; }
+      .cycle, .workout { padding-left: 15px; padding-right: 15px; }
+      .workout-head { gap: 10px; }
+      .count { font-size: .68rem; }
+      .exercise { grid-template-columns: 68px minmax(0, 1fr); gap: 11px; }
+      .illustration { width: 68px; height: 68px; }
+      .exercise h3 { font-size: .94rem; }
+      .steps { font-size: .82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="masthead"><div class="mark" aria-hidden="true">F</div><div class="brand">Ficha de musculação</div><div class="topline">Divisão A–D · Microciclos</div></div>
+      <div class="hero"><div class="kicker">Seu plano de treino</div><h1>Quatro dias.<br>Um passo de cada vez.</h1><p>Exercícios, intervalos e notas de execução num só lugar. Use a ficha como referência e ajuste a carga sem abrir mão da técnica.</p></div>
+    </header>
+    <nav class="jump-nav" aria-label="Ir para um treino"><a href="#a">Treino A <span>· Peito</span></a><a href="#b">Treino B <span>· Costas</span></a><a href="#c">Treino C <span>· Pernas</span></a><a href="#d">Treino D <span>· Ombros</span></a></nav>
+    <section class="panel cycle" aria-labelledby="cycle-title">
+      <div class="section-kicker">Como progredir</div><h2 id="cycle-title">Microciclos</h2>
+      <div class="table-scroll"><table><thead><tr><th>MIC</th><th>Séries × repetições</th><th>Intervalo</th><th>Orientação de carga</th></tr></thead><tbody>
+        <tr><td>01</td><td>3 × 12</td><td>1 min</td><td>Comece com uma carga que permita boa técnica.</td></tr>
+        <tr><td>02</td><td>3 × 10</td><td>1 min 20 s</td><td>Suba um pouco a carga se completou tudo com controle.</td></tr>
+        <tr><td>03</td><td>3 × 8</td><td>1 min 40 s</td><td>Aumente gradualmente, sem perder a forma.</td></tr>
+        <tr><td>04</td><td>3 × 12–15</td><td>1 min</td><td>Volte à carga do MIC 01 e tente alcançar 15 repetições.</td></tr>
+      </tbody></table></div>
+      <p class="cycle-note">Avance o microciclo a cada três sessões de cada treino. Se a técnica começar a falhar, mantenha a carga ou reduza um pouco.</p>
+    </section>
+    <div class="workouts" id="workouts"></div>
+    <aside class="safety"><strong>Um lembrete:</strong> estas orientações são gerais, não uma prescrição individual. Aqueça antes de começar, use uma amplitude confortável e pare se sentir dor aguda. Se tiver lesão ou dúvida, converse com um profissional de educação física.</aside>
+    <footer class="credit"><span>GIFs: © Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noopener">https://gymvisual.com/</a> · 180×180.</span><span>A ficha e as animações ficam disponíveis offline neste navegador após o primeiro acesso conectado.</span><span>Treino com atenção, carga com calma.</span></footer>
+  </main>
+  <script>
+    const workouts = [
+      { id: 'a', letter: 'A', focus: 'Peito e tríceps', items: [
+        ['Supino reto máquina','Peitoral, tríceps e deltoide anterior','Empurre sem travar os cotovelos; mantenha as costas apoiadas.'],
+        ['Voador (peck deck)','Peitoral','Aproxime os braços sem bater as mãos e volte devagar.'],
+        ['Supino inclinado máquina','Peitoral superior e tríceps','Mantenha os punhos alinhados e os ombros apoiados.'],
+        ['Supino reto com halteres','Peitoral, tríceps e deltoide anterior','Desça os halteres com controle, mantendo-os sobre os cotovelos.'],
+        ['Tríceps na polia com barra reta','Tríceps','Deixe os cotovelos junto ao tronco e estenda os braços sem balançar.'],
+        ['Tríceps francês na polia','Tríceps','Mantenha os cotovelos apontados para cima e estáveis.'],
+        ['Tríceps testa na polia','Tríceps','Flexione os cotovelos com controle; evite abrir demais os braços.']
+      ]},
+      { id: 'b', letter: 'B', focus: 'Costas e bíceps', items: [
+        ['Puxada aberta','Grande dorsal e bíceps','Puxe a barra à frente, em direção à parte alta do peito; não balance.'],
+        ['Puxada baixa com triângulo','Costas e bíceps','Traga o triângulo ao abdômen e aproxime as escápulas.'],
+        ['Pull-down na polia com barra','Grande dorsal','Com os braços quase estendidos, leve a barra às coxas sem arquear a lombar.'],
+        ['Serrote unilateral com halter','Costas e bíceps','Apoie-se no banco, mantenha a coluna neutra e puxe o cotovelo para trás.'],
+        ['Rosca livre com barra W','Bíceps e antebraço','Mantenha os cotovelos próximos ao corpo e evite usar impulso.'],
+        ['Rosca Scott com barra W','Bíceps','Apoie os braços no banco e não estenda os cotovelos bruscamente.'],
+        ['Rosca martelo com halteres','Bíceps e braquial','Deixe as palmas voltadas uma para a outra e os punhos neutros.']
+      ]},
+      { id: 'c', letter: 'C', focus: 'Inferiores completo', items: [
+        ['Agachamento no Smith','Quadríceps, glúteos e adutores','Desça até onde for confortável, com os joelhos acompanhando os pés.'],
+        ['Leg press 45°','Quadríceps e glúteos','Mantenha o quadril apoiado e evite travar os joelhos no topo.'],
+        ['Cadeira extensora','Quadríceps','Estenda com controle e ajuste o eixo da máquina à altura do joelho.'],
+        ['Cadeira flexora','Posteriores da coxa','Mantenha o quadril apoiado e retorne lentamente.'],
+        ['Mesa flexora','Posteriores da coxa','Evite tirar o quadril do apoio e controle a volta.'],
+        ['Panturrilha no leg horizontal','Panturrilhas','Alongue embaixo e eleve os calcanhares numa amplitude confortável.']
+      ]},
+      { id: 'd', letter: 'D', focus: 'Ombros e antebraços', items: [
+        ['Desenvolvimento sentado com halteres','Deltoides e tríceps','Mantenha o tronco apoiado e empurre sem arquear a lombar.'],
+        ['Elevação lateral com halteres','Deltoide lateral','Eleve os braços até perto da linha dos ombros, sem embalo.'],
+        ['Elevação frontal com halteres','Deltoide anterior','Suba até a altura dos ombros, mantendo o tronco estável.'],
+        ['Desenvolvimento na máquina','Deltoides e tríceps','Ajuste o banco para as manoplas começarem na altura dos ombros.'],
+        ['Rosca de punho pronada na polia alta','Extensores do antebraço','Mova principalmente os punhos; use uma carga leve e controlada.'],
+        ['Rosca de punho supinada na polia baixa','Flexores do antebraço','Mantenha o antebraço apoiado e faça o movimento sem trancos.']
+      ]}
+    ];
+    const gifByName = {
+      'Supino reto máquina': 'a/01_supino_reto_maquina.gif',
+      'Voador (peck deck)': 'a/02_voador_peck_deck.gif',
+      'Supino inclinado máquina': 'a/03_supino_inclinado_maquina.gif',
+      'Supino reto com halteres': 'a/04_supino_reto_halteres.gif',
+      'Tríceps na polia com barra reta': 'a/05_triceps_polia_barra_reta.gif',
+      'Tríceps francês na polia': 'a/06_triceps_frances_polia.gif',
+      'Tríceps testa na polia': 'a/07_triceps_testa_polia.gif',
+      'Puxada aberta': 'b/01_puxada_aberta.gif',
+      'Puxada baixa com triângulo': 'b/02_puxada_baixa_triangulo.gif',
+      'Pull-down na polia com barra': 'b/03_pull_down_barra.gif',
+      'Serrote unilateral com halter': 'b/04_serrote_unilateral_halter.gif',
+      'Rosca livre com barra W': 'b/05_rosca_barra_w.gif',
+      'Rosca Scott com barra W': 'b/06_rosca_scott_barra_w.gif',
+      'Rosca martelo com halteres': 'b/07_rosca_martelo_halteres.gif',
+      'Agachamento no Smith': 'c/01_agachamento_smith.gif',
+      'Leg press 45°': 'c/02_leg_press_45.gif',
+      'Cadeira extensora': 'c/03_cadeira_extensora.gif',
+      'Cadeira flexora': 'c/04_cadeira_flexora.gif',
+      'Mesa flexora': 'c/05_mesa_flexora.gif',
+      'Panturrilha no leg horizontal': 'c/06_panturrilha_leg_horizontal.gif',
+      'Desenvolvimento sentado com halteres': 'd/01_desenvolvimento_halteres.gif',
+      'Elevação lateral com halteres': 'd/02_elevacao_lateral_halteres.gif',
+      'Elevação frontal com halteres': 'd/03_elevacao_frontal_halteres.gif',
+      'Desenvolvimento na máquina': 'd/04_desenvolvimento_maquina.gif',
+      'Rosca de punho pronada na polia alta': 'd/05_rosca_punho_pronada.gif',
+      'Rosca de punho supinada na polia baixa': 'd/06_rosca_punho_supinada.gif'
+    };
+    const host = document.querySelector('#workouts');
+    workouts.forEach(workout => {
+      const section = document.createElement('section');
+      section.className = 'panel workout';
+      section.id = workout.id;
+      section.innerHTML = `<header class="workout-head"><div class="letter" aria-hidden="true">${workout.letter}</div><div><h2>Treino ${workout.letter}</h2><p>${workout.focus}</p></div><div class="count">${workout.items.length} exercícios</div></header><ol class="exercise-list">${workout.items.map((item,index) => `<li class="exercise"><div class="illustration"><img src="/gifs/${gifByName[item[0]]}" alt="Demonstração animada de ${item[0]}" width="180" height="180" loading="lazy" decoding="async"><span class="exercise-no">${String(index+1).padStart(2,'0')}</span></div><div><h3>${item[0]}</h3><p class="muscles">${item[1]}</p><span class="sets">3 séries · repetições do MIC</span><ol class="steps"><li>Ajuste o equipamento e encontre uma posição firme; escolha uma carga que consiga controlar.</li><li>${item[2]}</li><li>Volte devagar ao início, sem soltar a carga ou prender a respiração.</li></ol></div></li>`).join('')}</ol>`;
+      host.appendChild(section);
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
